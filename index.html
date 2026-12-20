@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indiris Mohamed | Electrical & Computer Engineer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;600;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --card-bg: #1e293b;
+            --accent: #38bdf8;
+            --accent-hover: #0284c7;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        body { font-family: 'Poppins', 'Noto Sans Ethiopic', sans-serif; background: var(--bg-dark); color: var(--text-main); line-height: 1.65; }
+        header { position: fixed; top: 0; width: 100%; background: rgba(15, 23, 42, 0.94); backdrop-filter: blur(10px); padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; z-index: 1000; border-bottom: 1px solid rgba(255,255,255,0.06); }
+        .logo { font-size: 1.3rem; font-weight: 700; color: var(--accent); text-decoration: none; }
+        .nav-wrap { display: flex; align-items: center; gap: 22px; }
+        nav a { color: var(--text-main); text-decoration: none; font-size: 0.95rem; }
+        nav a:hover { color: var(--accent); }
+        #langBtn { background: transparent; color: var(--accent); border: 1px solid var(--accent); padding: 6px 13px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+        .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 115px 5% 55px; background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.14), transparent 45%); }
+        .avatar { width: 148px; height: 148px; border-radius: 50%; object-fit: cover; border: 3px solid var(--accent); margin-bottom: 18px; background: var(--card-bg); }
+        .hero h3 { color: var(--accent); margin-bottom: 8px; }
+        .hero h1 { font-size: 2.8rem; margin-bottom: 12px; }
+        .hero p { max-width: 780px; color: var(--text-muted); margin-bottom: 24px; }
+        .btn { display: inline-block; padding: 11px 24px; background: var(--accent); color: #0f172a; font-weight: 600; border-radius: 8px; text-decoration: none; margin: 5px; transition: 0.25s; }
+        .btn:hover { background: var(--accent-hover); color: #fff; }
+        .btn-outline { background: transparent; border: 2px solid var(--accent); color: var(--accent); }
+        section { padding: 78px 8%; }
+        .section-title { text-align: center; font-size: 1.95rem; margin-bottom: 42px; }
+        .section-title span { color: var(--accent); }
+        .about-box, .contact-box { background: var(--card-bg); padding: 34px; border-radius: 12px; max-width: 900px; margin: 0 auto; text-align: center; border: 1px solid rgba(255,255,255,0.06); }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
+        .card { background: var(--card-bg); padding: 24px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.06); transition: transform 0.25s, border-color 0.25s; }
+        .card:hover { transform: translateY(-4px); border-color: var(--accent); }
+        .client { font-size: 0.85rem; color: #7dd3fc; margin-bottom: 8px; font-weight: 600; }
+        .card h3 { color: var(--accent); margin-bottom: 6px; }
+        .card p { color: var(--text-muted); font-size: 0.94rem; margin-bottom: 12px; }
+        .tag { display: inline-block; background: rgba(56,189,248,0.15); color: var(--accent); padding: 3px 10px; border-radius: 20px; font-size: 0.78rem; margin: 4px 5px 0 0; }
+        .skills-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; max-width: 1050px; margin: 0 auto; }
+        .skill-group { background: var(--card-bg); padding: 22px; border-radius: 12px; border: 1px solid rgba(56,189,248,0.22); }
+        .skill-group h3 { color: var(--accent); font-size: 1.08rem; margin-bottom: 12px; }
+        .skills-container { display: flex; flex-wrap: wrap; gap: 8px; }
+        .skill-badge { background: rgba(15,23,42,0.65); padding: 7px 12px; border-radius: 7px; border: 1px solid rgba(56,189,248,0.28); font-size: 0.88rem; font-weight: 500; }
+        .contact-info { margin: 18px 0; color: var(--text-muted); }
+        footer { text-align: center; padding: 24px; color: var(--text-muted); font-size: 0.9rem; }
+        @media (max-width: 768px) { nav { display: none; } .hero h1 { font-size: 2.1rem; } }
+    </style>
+</head>
+<body>
+<header>
+    <a href="#" class="logo">Indiris.Dev</a>
+    <div class="nav-wrap">
+        <nav>
+            <a href="#about" data-i18n="navAbout">ስለ እኔ</a>
+            <a href="#projects" data-i18n="navProjects">ፕሮጀክቶች</a>
+            <a href="#skills" data-i18n="navSkills">ክህሎቶች</a>
+            <a href="#contact" data-i18n="navContact">አድራሻ</a>
+        </nav>
+        <button id="langBtn" type="button">EN</button>
+    </div>
+</header>
+
+<section class="hero">
+    <img src="profile.jpeg" alt="Indiris Mohamed" class="avatar">
+    <h3 data-i18n="greeting">ሰላም! እንኳን ደህና መጡ</h3>
+    <h1 data-i18n="name">ኢድሪስ ሙሀመድ (Indiris Mohamed)</h1>
+    <p data-i18n="heroDesc">B.Sc. Electrical & Computer Engineer (Computer Engineering) | Electrical & Power Systems Designer | Software & Systems Developer | Founder of Wollo Electrical / ወሎ ኤሌክትሪካል.</p>
+    <div>
+        <a href="#projects" class="btn" data-i18n="ctaWork">ፕሮጀክቶቼን ይመልከቱ</a>
+        <a href="#contact" class="btn btn-outline" data-i18n="ctaContact">ያግኙኝ</a>
+    </div>
+</section>
+
+<section id="about">
+    <h2 class="section-title"><span data-i18n="aboutTitle">ስለ እኔ</span></h2>
+    <div class="about-box">
+        <p data-i18n="aboutText">በኮምፒውተር ኢንጂነሪንግ ልዩ ዝንባሌ ያለኝ የኤሌክትሪካል እና ኮምፒውተር ኢንጂነሪንግ የባችለር ዲግሪ ምሩቅ ነኝ። የሃርድዌር ዲዛይንን፣ የኃይል ስርዓቶችን እና የሶፍትዌር ምህንድስናን በማቀናጀት ከAutoCAD Electrical የህንፃ ዝርጋታ ዲዛይን እስከ Enterprise Desktop/Mobile አፕሊኬሽኖች እና የኔትወርክ አርክቴክቸር እሰራለሁ። በWollo Electrical / ወሎ ኤሌክትሪካል አማካኝነትም በኮምቦልቻ፣ ደሴ፣ ሀይቅ እና ከሚሴ ሙያዊ የኤሌክትሪክና የማሽን ጥገና አገልግሎቶችን እሰጣለሁ።</p>
+    </div>
+</section>
+
+<section id="projects">
+    <h2 class="section-title"><span data-i18n="projectsTitle">ፕሮጀክቶች እና የተሰሩባቸው ተቋማት</span></h2>
+    <div class="grid">
+        <div class="card">
+            <h3>Design and Develop IoT-Based Automated Drip Irrigation System</h3>
+            <div class="client" data-i18n="c1">ለ: ወልዲያ ዩኒቨርሲቲ (Woldia University)</div>
+            <p data-i18n="p1">የአፈር እርጥበት ዳሳሾችን እና አውቶማቲክ የውሃ ቁጥጥርን በማቀናጀት በIoT የሚሰራ ብልህ የጠብታ መስኖ ሲስተም ዲዛይን እና ልማት።</p>
+            <span class="tag">IoT</span><span class="tag">Sensors & Control</span><span class="tag">Proteus</span><span class="tag">Embedded</span><span class="tag">Arduino IDE</span>
+        </div>
+
+        <div class="card">
+            <h3>Design LAN Network To Connect IT Administrator, Finance, Marketing and Auditor Department</h3>
+            <div class="client" data-i18n="c2">ለ: ኮምቦልቻ ቴክስታይል አክሲዮን ማህበር (Kombolcha Textile Share Company)</div>
+            <p data-i18n="p2">ለIT አስተዳደር፣ ፋይናንስ፣ ማርኬቲንግ እና ኦዲት ክፍሎች የVLAN ክፍፍል እና ተደራራቢ (Redundant) ማከፋፈያ ስዊቾች ያሉት የLAN አርክቴክቸር።</p>
+            <span class="tag">Cisco Packet Tracer</span><span class="tag">VLAN</span><span class="tag">Redundancy</span>
+        </div>
+
+        <div class="card">
+            <h3>CBHIHAYK</h3>
+            <div class="client" data-i18n="c3">ለ: የሆስፒታል CBHI ሜዲካል ኦዲት አገልግሎት</div>
+            <p data-i18n="p3">የ.xlsx እና .csv ማስገቢያ፣ የአማርኛ ዩኒኮድ ድጋፍ፣ የሩብ ዓመት ድምር ክትትል እና የኦዲት ታሪክ መዝገብ ያለው የዴስክቶፕ ሲስተም (Launch4j & Inno Setup)።</p>
+            <span class="tag">Java</span><span class="tag">MySQL</span><span class="tag">Apache POI</span>
+        </div>
+
+        <div class="card">
+            <h3>Bilal Billing System / Bilal Cafe POS</h3>
+            <div class="client" data-i18n="c4">ለ: ቢላል ካፌ እና የምግብ/መጠጥ አገልግሎት</div>
+            <p data-i18n="p4">የተለየ የአስተናጋጅና የማኔጀር መግቢያ፣ ዕለታዊ የኦዲት ዝውውር እና ሽቦ አልባ ባለብዙ ፕሪንተር ማስተላለፊያ ያለው የአንድሮይድ POS እና ቢሊንግ ሲስተም።</p>
+            <span class="tag">Kotlin</span><span class="tag">PHP REST API</span><span class="tag">MySQL</span>
+        </div>
+
+        <div class="card">
+            <h3>EthioFinanceEngine</h3>
+            <div class="client" data-i18n="c5">ለ: ድርጅታዊ የደመወዝ እና የግዢ አስተዳደር</div>
+            <p data-i18n="p5">የኢትዮጵያን የደመወዝ ስሌት እና ድርጅታዊ ግዢ በኦፍላይን የሚያስተዳድር የዊንዶውስ ኢንተርፕራይዝ አፕሊኬሽን።</p>
+            <span class="tag">Java Swing</span><span class="tag">MySQL</span><span class="tag">Offline Engine</span>
+        </div>
+        <div class="card">
+            <h3>Design and Implement Personal Computer Charger</h3>
+            <div class="client" data-i18n="c6">ለ: ክላስ ፕሮጀክት</div>
+            <p data-i18n="p6">ስቴፕ ዳውን ትራንስፈርመር ዲዛይን እና መስራት፣ ከAC ወደ DC መቀየሪያ ሬክቲፋየር።</p>
+            <span class="tag">Electrical Design</span><span class="tag">Proteus</span><span class="tag">Transformer Design</span>
+        </div>       
+        <div class="card">
+            <h3>Comprehensive Electrical Wirring Design for G+2 Residential Building</h3>
+            <div class="client" data-i18n="c6">ለ: አህመድ ሰይድ</div>
+            <p data-i18n="p6">የመኖሪያና የህንፃ ኤሌክትሪክ ዝርጋታ፣ የዲስትሪቢውሽን ቦክስ ገጠማ፣።</p>
+            <span class="tag">Electrical Design</span><span class="tag">Auto CAD Electrical</span><span class="tag">Field Service</span>
+        </div>
+        <div class="card">
+            <h3>Wollo Electrical / ወሎ ኤሌክትሪካል</h3>
+            <div class="client" data-i18n="c6">ለ: ኮምቦልቻ፣ ደሴ፣ ሀይቅ እና ከሚሴ ደንበኞች</div>
+            <p data-i18n="p6">የመኖሪያና የህንፃ ኤሌክትሪክ ዝርጋታ፣ የዲስትሪቢውሽን ቦክስ ገጠማ፣ ነጠላና ሶስት ፌዝ ሞተር/ዳይናሞ ዊንዲንግ፣ የሳተላይት ዲሽ ገጠማ እና የቡና/ጁስ መፍጫ ጥገና።</p>
+            <span class="tag">Electrical Design</span><span class="tag">Motor Winding</span><span class="tag">Field Service</span>
+        </div>
+    </div>
+</section>
+
+<section id="skills">
+    <h2 class="section-title"><span data-i18n="skillsTitle">ሙያዊ ክህሎቶች</span></h2>
+    <div class="skills-groups">
+        <div class="skill-group">
+            <h3 data-i18n="sg1">ኤሌክትሪካል ዲዛይን እና ኃይል (Electrical Design & Power System)</h3>
+            <div class="skills-container">
+                <div class="skill-badge">AutoCAD Electrical (Wirring Design)</div>
+                <div class="skill-badge">Power Systems & Load Calculation</div>
+                <div class="skill-badge">Distribution Box & Protection Design</div>
+                <div class="skill-badge">Circuit & Electronics Design</div>
+                <div class="skill-badge">Material Testing</div>
+                <div class="skill-badge">1-Phase & 3-Phase Motor/Dynamo Design Winding</div>
+            </div>
+        </div>
+
+        <div class="skill-group">
+            <h3 data-i18n="sg2">ሶፍትዌር እና ዳታቤዝ (Software & Database)</h3>
+            <div class="skills-container">
+                <div class="skill-badge">Java (NetBeans, Swing, POI)</div>
+                <div class="skill-badge">Kotlin (Android Studio, Volley)</div>
+                <div class="skill-badge">PHP REST APIs & MySQL (XAMPP)</div>
+                <div class="skill-badge">SQL & MS Access (VBA, Queries)</div>
+                <div class="skill-badge">Programming:- HTML, CSS, JS, Python, PHP, C++ ...</div>
+                <div class="skill-badge">Launch4j & Inno Setup</div>
+            </div>
+        </div>
+
+        <div class="skill-group">
+            <h3 data-i18n="sg3">ኔትወርኪንግ እና ሚዲያ (Networking & Media)</h3>
+            <div class="skills-container">
+                <div class="skill-badge">Cisco Packet Tracer (VLANs, Routing)</div>
+                <div class="skill-badge">Network Security & Auditing</div>
+                <div class="skill-badge">Data Analysis</div>
+                <div class="skill-badge">Canva, CapCut & Premiere Pro</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="contact">
+    <h2 class="section-title"><span data-i18n="contactTitle">አድራሻ እና የስራ ክልል</span></h2>
+    <div class="contact-box">
+        <div class="contact-info">
+            <p data-i18n="loc">ኮምቦልቻ | ደሴ | ሀይቅ | ከሚሴ</p>
+            <p>+251 981158979| +251 917289093 | eleccomp16@gmail.com</p>
+        </div>
+        <a href="mailto:indiris@example.com" class="btn" data-i18n="emailBtn">ኢሜይል ይላኩ</a>
+    </div>
+</section>
+
+<footer>© 2026 Indiris Mohamed — Wollo Electrical / ወሎ ኤሌክትሪካል</footer>
+
+<script>
+const i18n = {
+    en: {
+        navAbout: "About", navProjects: "Projects", navSkills: "Skills", navContact: "Contact",
+        greeting: "Hello! Welcome", name: "Indiris Mohamed (ኢድሪስ ሙሀመድ)",
+        heroDesc: "B.Sc. Electrical & Computer Engineer (Computer Engineering) | Electrical & Power Systems Designer | Software & Systems Developer | Founder of Wollo Electrical.",
+        ctaWork: "Explore Projects", ctaContact: "Contact Me", aboutTitle: "About Me",
+        aboutText: "Electrical and Computer Engineering graduate specializing in Computer Engineering, bridging electrical design, power systems, networking, and enterprise software. Experienced in AutoCAD Electrical building layouts (including G+4), motor/dynamo winding, Java/Kotlin/PHP/MySQL systems, and Wollo Electrical field operations across Kombolcha, Dessie, Hayq, and Kemise.",
+        projectsTitle: "Projects & Clients",
+        c1: "For: Woldia University", p1: "Smart IoT-based automated drip irrigation system integrating soil moisture sensing and automated water control.",
+        c2: "For: Kombolcha Textile Share Company", p2: "Hierarchical LAN topology with VLAN segmentation and redundant distribution switches for IT, Finance, Marketing, and Audit.",
+        c3: "For: Hospital CBHI Medical Auditing", p3: "Desktop auditing suite with .xlsx/.csv import, Amharic Unicode support, quarterly tracking, and Windows installer packaging.",
+        c4: "For: Bilal Cafe & Hospitality", p4: "Android POS & billing system with separate waiter/manager logins, daily audit rollovers, and wireless multi-printer routing.",
+        c5: "For: Organizational Payroll & Procurement", p5: "Offline Windows enterprise application calculating Ethiopian payroll and managing organizational procurement.",
+        c6: "For: Clients in Kombolcha, Dessie, Hayq & Kemise", p6: "Residential and building electrical wiring, distribution board setup, 1-phase & 3-phase motor/dynamo winding, dish installation, and grinder repairs.",
+        skillsTitle: "Engineering & Technical Skills",
+        sg1: "Electrical Design & Power Systems", sg2: "Software Engineering & Databases", sg3: "Networking, Security & Media",
+        contactTitle: "Contact & Coverage", loc: "Kombolcha | Dessie | Hayq | Kemise", emailBtn: "Send Email"
+    },
+    am: {
+        navAbout: "ስለ እኔ", navProjects: "ፕሮጀክቶች", navSkills: "ክህሎቶች", navContact: "አድራሻ",
+        greeting: "ሰላም! እንኳን ደህና መጡ", name: "ኢድሪስ ሙሀመድ (Indiris Mohamed)",
+        heroDesc: "B.Sc. Electrical & Computer Engineer (Computer Engineering) | የኤሌክትሪካል እና ኃይል ዲዛይነር | የሶፍትዌርና ሲስተም አበልፃጊ | የWollo Electrical / ወሎ ኤሌክትሪካል መስራች።",
+        ctaWork: "ፕሮጀክቶቼን ይመልከቱ", ctaContact: "ያግኙኝ", aboutTitle: "ስለ እኔ",
+        aboutText: "በኮምፒውተር ኢንጂነሪንግ ልዩ ዝንባሌ ያለኝ የኤሌክትሪካል እና ኮምፒውተር ኢንጂነሪንግ የባችለር ዲግሪ ምሩቅ ነኝ። የሃርድዌር ዲዛይንን፣ የኃይል ስርዓቶችን እና የሶፍትዌር ምህንድስናን በማቀናጀት ከAutoCAD Electrical የህንፃ ዝርጋታ ዲዛይን እስከ Enterprise Desktop/Mobile አፕሊኬሽኖች እና የኔትወርክ አርክቴክቸር እሰራለሁ። በWollo Electrical / ወሎ ኤሌክትሪካል አማካኝነትም በኮምቦልቻ፣ ደሴ፣ ሀይቅ እና ከሚሴ ሙያዊ የኤሌክትሪክና የማሽን ጥገና አገልግሎቶችን እሰጣለሁ።",
+        projectsTitle: "ፕሮጀክቶች እና የተሰሩባቸው ተቋማት",
+        c1: "ለ: ወልዲያ ዩኒቨርሲቲ (Woldia University)", p1: "የአፈር እርጥበት ዳሳሾችን እና አውቶማቲክ የውሃ ቁጥጥርን በማቀናጀት በIoT የሚሰራ ብልህ የጠብታ መስኖ ሲስተም ዲዛይን እና ልማት።",
+        c2: "ለ: ኮምቦልቻ ቴክስታይል አክሲዮን ማህበር (Kombolcha Textile Share Company)", p2: "ለIT አስተዳደር፣ ፋይናንስ፣ ማርኬቲንግ እና ኦዲት ክፍሎች የVLAN ክፍፍል እና ተደራራቢ (Redundant) ማከፋፈያ ስዊቾች ያሉት የLAN አርክቴክቸር።",
+        c3: "ለ: የሆስፒታል CBHI ሜዲካል ኦዲት አገልግሎት", p3: "የ.xlsx እና .csv ማስገቢያ፣ የአማርኛ ዩኒኮድ ድጋፍ፣ የሩብ ዓመት ድምር ክትትል እና የኦዲት ታሪክ መዝገብ ያለው የዴስክቶፕ ሲስተም (Launch4j & Inno Setup)።",
+        c4: "ለ: ቢላል ካፌ እና የምግብ/መጠጥ አገልግሎት", p4: "የተለየ የአስተናጋጅና የማኔጀር መግቢያ፣ ዕለታዊ የኦዲት ዝውውር እና ሽቦ አልባ ባለብዙ ፕሪንተር ማስተላለፊያ ያለው የአንድሮይድ POS እና ቢሊንግ ሲስተም።",
+        c5: "ለ: ድርጅታዊ የደመወዝ እና የግዢ አስተዳደር", p5: "የኢትዮጵያን የደመወዝ ስሌት እና ድርጅታዊ ግዢ በኦፍላይን የሚያስተዳድር የዊንዶውስ ኢንተርፕራይዝ አፕሊኬሽን።",
+        c6: "ለ: ኮምቦልቻ፣ ደሴ፣ ሀይቅ እና ከሚሴ ደንበኞች", p6: "የመኖሪያና የህንፃ ኤሌክትሪክ ዝርጋታ፣ የዲስትሪቢውሽን ቦክስ ገጠማ፣ ነጠላና ሶስት ፌዝ ሞተር/ዳይናሞ ዊንዲንግ፣ የሳተላይት ዲሽ ገጠማ እና የቡና/ጁስ መፍጫ ጥገና።",
+        skillsTitle: "ሙያዊ ክህሎቶች",
+        sg1: "ኤሌክትሪካል ዲዛይን እና ኃይል (Electrical & Power)", sg2: "ሶፍትዌር እና ዳታቤዝ (Software & Data)", sg3: "ኔትወርኪንግ እና ሚዲያ (Networking & Media)",
+        contactTitle: "አድራሻ እና የስራ ክልል", loc: "ኮምቦልቻ | ደሴ | ሀይቅ | ከሚሴ", emailBtn: "ኢሜይል ይላኩ"
+    }
+};
+let lang = "am";
+const btn = document.getElementById("langBtn");
+btn.addEventListener("click", () => {
+    lang = lang === "am" ? "en" : "am";
+    document.documentElement.lang = lang;
+    btn.textContent = lang === "am" ? "EN" : "AM";
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+        const k = el.getAttribute("data-i18n");
+        if (i18n[lang][k]) el.textContent = i18n[lang][k];
+    });
+});
+</script>
+</body>
+</html>
